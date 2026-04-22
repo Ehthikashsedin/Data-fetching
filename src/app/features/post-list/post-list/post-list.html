@@ -1,1 +1,44 @@
-<p>post-list works!</p>
+<app-spinner></app-spinner>
+
+<div class="dashboard-container">
+  <header class="header">
+    <h1>Product Management Dashboard</h1>
+    <p>Data Fetching & Global State Example (LRU Cache)</p>
+  </header>
+
+  <div class="actions-panel glass-panel">
+    <h3>Fetch Controls</h3>
+    <div class="button-group">
+      <button class="btn btn-primary" (click)="fetchProducts(baseUrl)">
+        Fetch Products (Main)
+      </button>
+      <button class="btn btn-secondary" (click)="fetchProducts(baseUrl + '?userId=1')">
+        Fetch User 1
+      </button>
+      <button class="btn btn-secondary" (click)="fetchProducts(baseUrl + '?userId=2')">
+        Fetch User 2
+      </button>
+      <button class="btn btn-danger" (click)="fetchProducts('https://jsonplaceholder.typicode.com/invalidEndpoint')">
+        Fetch Error (Invalid URL)
+      </button>
+    </div>
+  </div>
+
+  <main class="content-panel">
+    @if (posts().length > 0) {
+      <div class="product-grid">
+        @for (post of posts(); track post.id) {
+          <div class="product-card glass-panel">
+            <span class="product-id">#{{ post.id }}</span>
+            <h4 class="product-title">{{ post.title }}</h4>
+            <p class="product-author">User ID: {{ post.userId }}</p>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state glass-panel">
+        <p>No products loaded. Click a fetch button above to load data.</p>
+      </div>
+    }
+  </main>
+</div>
